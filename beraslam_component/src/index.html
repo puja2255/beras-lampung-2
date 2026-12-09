@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10231f" />
+  <meta name="description" content="BerasLam — dashboard prediksi harga beras Provinsi Lampung berdasarkan model dan analisis notebook pengguna." />
+  <title>BerasLam — Prediksi Harga Beras Lampung</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="BerasLam home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>Beras</strong>Lam</span>
+      </a>
+      <div class="sidebar-caption">LAMPUNG FOOD INTELLIGENCE</div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◒</span><span>Ringkasan</span></a>
+        <a class="nav-link" href="#comparison"><span class="nav-icon">▥</span><span>Perbandingan model</span></a>
+        <a class="nav-link" href="#simulator"><span class="nav-icon">⌁</span><span>Simulator prediksi</span></a>
+        <a class="nav-link" href="#methodology"><span class="nav-icon">◌</span><span>Metodologi</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="source-card">
+          <div class="source-label">SUMBER DATA</div>
+          <div class="source-row"><span class="source-dot bmkg"></span> BMKG · cuaca</div>
+          <div class="source-row"><span class="source-dot bi"></span> Bank Indonesia · harga</div>
+        </div>
+        <div class="sidebar-version"><span class="pulse"></span> Snapshot notebook · v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Harga beras Lampung</strong></div>
+        <div class="topbar-actions">
+          <span class="freshness"><span class="pulse"></span> Analisis terakhir <strong>03 Agu 2026</strong></span>
+          <button class="icon-button chat-trigger" id="chatTrigger" aria-label="Buka BerasBot"><span aria-hidden="true">◌</span> BerasBot</button>
+          <div class="avatar">PB</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="hero" id="overview">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> RICE MARKET / CLIMATE SIGNAL</div>
+            <h1>Membaca harga beras<br /><em>sebelum pasar bereaksi.</em></h1>
+            <p>Eksplorasi hubungan cuaca, indikasi kondisi kering, dan pergerakan harga beras di Provinsi Lampung melalui dua pendekatan model yang saling melengkapi.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#simulator">Coba simulator <span>↗</span></a>
+              <a class="text-link" href="#methodology">Lihat metodologi <span>→</span></a>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="orbit-center"><span class="center-spark">✦</span><strong>RF</strong><small>BEST MODEL</small></div>
+            <span class="orbit-label label-top">CURAH HUJAN</span><span class="orbit-label label-right">HARGA</span><span class="orbit-label label-bottom">PROXY KERING</span>
+          </div>
+        </section>
+
+        <section class="stat-grid" aria-label="Indikator utama">
+          <article class="stat-card stat-highlight"><div class="stat-top"><span class="stat-label">MODEL TERBAIK</span><span class="stat-tag green">MAE TERKECIL</span></div><div class="stat-value">RF <span>· S1</span></div><div class="stat-meta">Random Forest · tanpa cuaca</div><div class="stat-bottom"><strong>Rp 403,09</strong><span>/ kg MAE</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">OBSERVASI</span><span class="stat-symbol">◫</span></div><div class="stat-value">15.951</div><div class="stat-meta">baris data valid</div><div class="stat-footnote">30 seri harga terpantau</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">RENTANG DATA</span><span class="stat-symbol">⌁</span></div><div class="stat-value compact">577 <span>hari</span></div><div class="stat-meta">17 Mei 2024 — 03 Agu 2026</div><div class="stat-footnote">Train / test cut · 23 Feb 2026</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">INDIKASI KERING</span><span class="stat-tag amber">PROXY</span></div><div class="stat-value">23,6<span>%</span></div><div class="stat-meta">3.767 baris berlabel kering</div><div class="stat-footnote">dari total tanpa anomali</div></article>
+        </section>
+
+        <section class="section-block trend-section">
+          <div class="section-heading"><div><div class="eyebrow">01 / SIGNAL MONITOR</div><h2>Harga mengikuti musim,<br /><span>tidak selalu mengikuti hujan.</span></h2></div><div class="heading-note"><span class="legend-dot price-dot"></span> Harga relatif <span class="legend-dot rain-dot"></span> Curah hujan <span class="legend-band"></span> Indikasi kering</div></div>
+          <div class="chart-card trend-card"><div class="chart-head"><div><span class="chart-kicker">TREND BULANAN · TANPA ANOMALI</span><h3>Harga relatif vs curah hujan</h3></div><div class="chart-context"><strong>1,022</strong><span>harga relatif<br />Agu 2026</span></div></div><div class="chart-wrap" id="trendChart"></div><div class="chart-footer"><span>Harga relatif = price / median seri</span><span>Rentang: Mei 2024 — Agu 2026</span></div></div>
+          <div class="insight-strip"><div class="insight-icon">↗</div><div><strong>Sinyal terkuat datang dari konteks pasar.</strong><p>Random Forest paling akurat saat menggunakan fitur kategori saja. Menambahkan fitur cuaca lengkap tidak otomatis memperbaiki prediksi pada periode uji tanpa anomali.</p></div><span class="insight-arrow">→</span></div>
+        </section>
+
+        <section class="section-block" id="comparison">
+          <div class="section-heading"><div><div class="eyebrow">02 / MODEL BENCHMARK</div><h2>Dua model.<br /><span>Satu pembacaan yang jernih.</span></h2></div><div class="segment-control" role="tablist"><button class="segment active" data-dataset="tanpa_anomali">Tanpa anomali</button><button class="segment" data-dataset="semua_data">Semua data</button></div></div>
+          <div class="comparison-layout"><div class="table-card"><div class="table-top"><div><span class="chart-kicker">EVALUASI HOLD-OUT BERDASARKAN WAKTU</span><h3>Performa per skenario fitur</h3></div><span class="table-badge" id="datasetLabel">Versi utama</span></div><div class="table-scroll"><table><thead><tr><th>Skenario</th><th>Model</th><th>MAE <span>Rp/kg</span></th><th>RMSE <span>Rp/kg</span></th><th>R²</th><th>MAPE</th></tr></thead><tbody id="metricsTable"></tbody></table></div><div class="table-note"><span>ⓘ</span> Pembagian data mengikuti waktu: 80% tanggal pertama untuk train, 20% terakhir untuk test.</div></div><div class="model-callout"><div class="callout-mark">RF</div><span class="chart-kicker">PEMENANG VERSI UTAMA</span><h3>Random Forest<br /><em>tanpa cuaca.</em></h3><div class="callout-metric"><strong>0,518</strong><span>R² pada test set</span></div><p>Model ensemble menangkap perbedaan komoditas, wilayah, dan tipe pasar dengan lebih baik pada data tanpa anomali.</p><a href="#simulator" class="text-link">Uji dengan input sendiri →</a></div></div>
+        </section>
+
+        <section class="section-block feature-section">
+          <div class="section-heading"><div><div class="eyebrow">03 / MODEL EXPLAINER</div><h2>Apa yang paling<br /><span>didengar oleh model?</span></h2></div><p class="section-intro">Pada skenario S3, identitas pasar tetap menjadi sinyal dominan. Variabel iklim memberi konteks tambahan, bukan jawaban tunggal.</p></div>
+          <div class="feature-grid"><div class="feature-card"><div class="feature-card-head"><div><span class="chart-kicker">RANDOM FOREST · S3</span><h3>Feature importance</h3></div><span class="mini-pill">12 fitur</span></div><div id="importanceBars" class="bars"></div><div class="feature-footnote">Importansi kategori one-hot dijumlahkan kembali ke fitur asal.</div></div><div class="feature-card coefficient-card"><div class="feature-card-head"><div><span class="chart-kicker">LINEAR REGRESSION · S3</span><h3>Koefisien numerik</h3></div><span class="mini-pill coral">Rp / σ</span></div><div id="coefficientBars" class="bars"></div><div class="feature-footnote">Perubahan harga untuk kenaikan satu standar-deviasi.</div></div></div>
+        </section>
+
+        <section class="section-block simulator-section" id="simulator">
+          <div class="section-heading"><div><div class="eyebrow">04 / WHAT-IF SIMULATOR</div><h2>Masukkan kondisi,<br /><span>lihat kemungkinan harga.</span></h2></div><div class="simulator-stamp">INTERACTIVE<br /><strong>SNAPSHOT</strong></div></div>
+          <div class="simulator-layout"><form class="sim-form" id="predictForm"><div class="form-head"><span>INPUT PREDIKSI</span><span class="form-status"><span class="pulse"></span> siap digunakan</span></div><div class="form-grid"><label>Komoditas<select name="commodity"><option>Beras Medium</option><option>Beras Premium</option><option>Beras IR64</option></select></label><label>Wilayah<select name="region"><option>Kota Bandar Lampung</option><option>Kota Metro</option><option>Lampung Selatan</option><option>Lampung Tengah</option></select></label><label>Jenis pasar<select name="market"><option>Pasar Tradisional</option><option>Pasar Modern</option><option>Grosir</option></select></label><label>Model<select name="model"><option value="RF">Random Forest</option><option value="LR">Linear Regression</option></select></label><label>Skenario fitur<select name="scenario"><option value="S3_cuaca_lengkap_elnino">S3 · Cuaca lengkap + proxy kering</option><option value="S2_cuaca_harian">S2 · Cuaca harian</option><option value="S1_tanpa_cuaca">S1 · Tanpa cuaca</option></select></label><label>Suhu harian <span class="unit">°C</span><input name="temp" type="number" value="28" min="10" max="45" step="0.1" /></label><label>Curah hujan harian <span class="unit">mm</span><input name="rain" type="number" value="90" min="0" max="1000" step="0.1" /></label><label>Kelembapan <span class="unit">%</span><input name="humidity" type="number" value="78" min="0" max="100" step="1" /></label><label>Rasio hujan / median <input name="rainRatio" type="number" value="0.70" min="0" max="4" step="0.01" /></label></div><label class="switch-row"><input name="dry" type="checkbox" checked /><span class="switch"></span><span><strong>Indikasi lebih kering</strong><small>Proxy dari curah hujan di bawah median historis</small></span></label><button type="submit" class="button button-primary full-button">Jalankan prediksi <span>↗</span></button></form><div class="prediction-result" id="predictionResult"><div class="result-top"><span class="chart-kicker">HASIL ESTIMASI</span><span class="result-model" id="resultModel">RF · S3</span></div><div class="result-price" id="resultPrice">Rp 13.915<span>/kg</span></div><div class="result-range" id="resultRange">Rentang indikatif Rp 13.495 — Rp 14.335</div><div class="result-divider"></div><div class="result-reading"><span class="reading-icon">◒</span><div><strong id="resultTitle">Tekanan harga moderat</strong><p id="resultText">Kondisi kering terdeteksi. Dalam snapshot ini, sinyal pasar lebih dominan daripada proxy cuaca dalam menentukan harga.</p></div></div><div class="result-tags"><span>Snapshot notebook</span><span id="resultScenario">S3 lengkap</span></div><div class="result-disclaimer">Estimasi interaktif berbasis parameter ringkasan notebook. Untuk prediksi produksi, hubungkan kembali dataset Excel BMKG + BI ke pipeline asli.</div></div></div>
+        </section>
+
+        <section class="section-block methodology-section" id="methodology"><div class="methodology-card"><div class="method-main"><div class="eyebrow light">05 / METHODOLOGY NOTE</div><h2>Proxy kering bukan<br /><em>bukti El Niño.</em></h2><p>Notebook menguji hipotesis secara eksplisit, tetapi dataset ini tidak memiliki indeks ENSO/ONI resmi. Kolom <code>kering</code> hanya dibuat dari perbandingan curah hujan terhadap median historis bulan kalender.</p><div class="method-actions"><a class="button button-light" href="./model/analisis_prediksi_harga_beras_lampung.ipynb" download>Unduh notebook asli <span>↓</span></a><span class="method-note">disimpan tanpa perubahan</span></div></div><div class="test-result"><div class="test-label">UJI MANN–WHITNEY U</div><div class="test-value">p = 0,3027</div><div class="test-status"><span class="status-dot"></span> Tidak signifikan (p ≥ 0,05)</div><div class="test-line"></div><div class="test-pair"><div><span>Kering</span><strong>0,9984</strong><small>harga relatif</small></div><div><span>Tidak kering</span><strong>0,9965</strong><small>harga relatif</small></div></div><div class="test-foot">Spearman ρ = +0,0589 · n = 15.566</div></div></div></section>
+
+        <footer class="footer"><div class="brand small"><span class="brand-mark"><span></span><span></span><span></span></span><span><strong>Beras</strong>Lam</span></div><span>Analisis harga pangan · Provinsi Lampung</span><span>© 2026 · Dibuat dari notebook pengguna</span></footer>
+      </div>
+    </main>
+  </div>
+  <aside class="chat-panel" id="chatPanel" aria-hidden="true"><div class="chat-panel-head"><div><strong>BerasBot</strong><small>Asisten analisis BerasLam</small></div><button id="chatClose" aria-label="Tutup chatbot">×</button></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Halo! Saya BerasBot. Tanyakan model, metrik, data, simulator, atau metodologi proyek.</div></div><form class="chat-form" id="chatForm"><input aria-label="Pertanyaan chatbot" placeholder="Tulis pertanyaan..." autocomplete="off" /><button type="submit">Kirim</button></form></aside>
+  <script src="./data/model-snapshot.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

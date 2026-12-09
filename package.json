@@ -1,0 +1,10 @@
+{
+  "name": "beraslam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard prediksi harga beras Lampung berbasis analisis BMKG dan Bank Indonesia",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
