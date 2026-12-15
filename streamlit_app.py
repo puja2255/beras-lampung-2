@@ -183,6 +183,12 @@ def local_answer(query: str) -> str:
         return "**Perbandingan:** Random Forest menangkap hubungan non-linear dan menjadi model terbaik pada S1. Linear Regression lebih mudah diinterpretasikan melalui koefisien, tetapi merupakan baseline yang lebih sederhana."
     if any(x in q for x in ("linear regression", "regresi linear", "koefisien")):
         return "**Linear Regression** adalah model baseline. Pada S3 tanpa anomali, MAE-nya **Rp474,67/kg**, RMSE **Rp578,38/kg**, R² **0,458**, dan MAPE **3,29%**."
+    if any(x in q for x in ("algoritma", "algoritme", "hyperparameter", "parameter model", "pohon keputusan", "onehot", "standardscaler")):
+        return "Random Forest memakai 200 pohon keputusan (random_state=42, n_jobs=-1), dengan kategori OneHotEncoder dan fitur numerik tanpa scaling. Linear Regression memakai StandardScaler untuk numerik dan OneHotEncoder untuk kategori. Preprocessing dipelajari di dalam pipeline dari data train."
+    if any(x in q for x in ("metodologi", "metode", "metode penelitian", "tahapan analisis", "langkah analisis")):
+        return "Metode notebook: baca dan urutkan sheet Data_modeling_valid; bentuk label anomali (>Rp16.500/kg) dan proxy kering; susun fitur S1/S2/S3; split kronologis 80% tanggal awal dan 20% akhir; fit pipeline RF/LR; evaluasi MAE, RMSE, R2, MAPE; lalu periksa feature importance dan uji statistik proxy."
+    if any(x in q for x in ("kolom data", "kolom", "dataset", "isi dataset", "variabel yang digunakan", "data dictionary")):
+        return "Targetnya price. Kategori: komoditas, wilayah, tipe pasar. Fitur cuaca harian: suhu, hujan, kelembapan; bulanan: suhu, total hujan, jumlah hari hujan, kelembapan. S3 menambahkan rasio hujan/median dan label proxy kering. Sheet sumber: Data_modeling_valid."
     if any(x in q for x in ("skenario", "s1", "s2", "s3")):
         return "**S1** tidak memakai cuaca; **S2** memakai cuaca harian; **S3** menambahkan fitur cuaca bulanan, rasio hujan terhadap median, dan proxy kering. Proxy kering bukan bukti El Niño terukur."
     if any(x in q for x in ("mae", "rmse", "r2", "r²", "mape", "metrik")):
@@ -190,7 +196,7 @@ def local_answer(query: str) -> str:
     if any(x in q for x in ("el niño", "el nino", "elnino", "enso", "oni", "kering")):
         return "Notebook ini belum memakai indeks ENSO/ONI resmi. Label kering hanya proxy dari curah hujan di bawah median historis bulan kalender, jadi bukan bukti El Niño."
     if any(x in q for x in ("mann", "spearman", "signifikan", "p-value", "pvalue")):
-        return "Uji Mann–Whitney menghasilkan p-value **0,3027**, sehingga perbedaan harga relatif antara kondisi kering dan tidak kering tidak signifikan pada taraf 5%. Spearman ρ = **+0,0589**."
+        return "Mann-Whitney U menghasilkan p=0,3027, jadi beda kelompok kering vs tidak kering tidak signifikan pada taraf 5%. Spearman rho=+0,0589 dengan p=1,848e-13 (n=15.566): signifikan secara statistik pada sampel besar, tetapi besaran korelasinya sangat lemah. Ini bukan bukti sebab-akibat."
     if any(x in q for x in ("bank indonesia", "bi", "sumber data", "dataset")):
         return "Analisis menggabungkan cuaca BMKG dengan harga komoditas Bank Indonesia. Periode observasi **17 Mei 2024–3 Agustus 2026**, terdiri dari **15.951 observasi**, 577 tanggal unik, dan 30 seri harga."
     if any(x in q for x in ("berapa data", "jumlah data", "observasi", "baris", "tanggal unik", "seri harga")):
@@ -200,7 +206,7 @@ def local_answer(query: str) -> str:
     if any(x in q for x in ("anomali", "data anomali", "tanpa anomali", "pembersihan data")):
         return "Snapshot mencatat 385 baris anomali atau sekitar 2,41%. Karena itu benchmark ditampilkan dalam dua versi: **tanpa anomali** dan **semua data**. Hasil terbaik RF S1 yang sering disebut berasal dari versi tanpa anomali."
     if any(x in q for x in ("uji statistik", "hipotesis", "korelasi", "hubungan cuaca", "sebab akibat")):
-        return "Analisis menggunakan uji Mann–Whitney dan korelasi Spearman sebagai pemeriksaan proxy. p-value Mann–Whitney **0,3027** dan Spearman ρ **+0,0589** tidak mendukung klaim hubungan yang signifikan. Model prediksi juga tidak boleh diartikan sebagai bukti sebab-akibat."
+        return "Uji Mann-Whitney: p=0,3027, tidak signifikan pada taraf 5%. Spearman: rho=+0,0589, p=1,848e-13, n=15.566. Korelasinya sangat lemah secara besaran; p-value kecil tidak membuktikan efek kuat atau sebab-akibat."
     if any(x in q for x in ("cara kerja", "alur", "pipeline", "proses analisis")):
         return "Alurnya: data cuaca BMKG dan harga Bank Indonesia digabung, fitur kategori/cuaca disiapkan, data dibagi berdasarkan tanggal, RF dan LR dilatih, lalu dievaluasi dengan MAE, RMSE, R², dan MAPE. Simulator memakai snapshot parameter, bukan pelatihan ulang."
     if any(x in q for x in ("batasan", "keterbatasan", "kekurangan", "akurasi model")):
@@ -225,10 +231,12 @@ Gunakan hanya fakta berikut sebagai sumber kebenaran:
 - Data: cuaca BMKG dan harga komoditas Bank Indonesia, sheet Data_modeling_valid.
 - Periode: 17 Mei 2024 sampai 3 Agustus 2026; 15.951 observasi, 577 tanggal unik, 30 seri harga.
 - Model: Random Forest (RF) dan Linear Regression (LR); skenario S1 tanpa cuaca, S2 cuaca harian, S3 cuaca lengkap + proxy kering.
+- Algoritma: RandomForestRegressor 200 pohon (random_state=42); LR memakai StandardScaler; kategori memakai OneHotEncoder(handle_unknown="ignore"); preprocessing dipelajari pada train.
+- Anomali: 385 baris (2,41%) ditandai dengan aturan price > 16500; ini label aturan notebook, bukan validasi manual bahwa data salah.
 - Hasil terbaik pada data tanpa anomali: RF S1, MAE Rp403,09/kg, RMSE Rp545,64/kg, R² 0,518, MAPE 2,75%.
 - LR S3 tanpa anomali: MAE Rp474,67/kg, RMSE Rp578,38/kg, R² 0,458, MAPE 3,29%.
 - Proxy kering bukan indeks ENSO/ONI: dibuat dari curah hujan di bawah median historis bulan kalender.
-- Uji proxy: Mann–Whitney p-value 0,3027; Spearman rho +0,0589; tidak signifikan pada taraf 5%.
+- Uji proxy: Mann-Whitney p=0,3027 (tidak signifikan pada taraf 5%); Spearman rho=+0,0589, p=1,848e-13, n=15.566 (sangat lemah secara besaran, bukan bukti sebab-akibat).
 - Simulator memakai snapshot parameter, bukan re-fit sklearn produksi.
 - Notebook asli berada di model/analisis_prediksi_harga_beras_lampung.ipynb dan tidak diubah.
 
@@ -271,14 +279,19 @@ def chat_response(query):
     response = {"answer": answer_local(query, st.session_state.get("chat_messages", []), "Frontend BerasLam")}
     if any(word in q for word in ("prediksi", "simulator", "what-if", "ramal", "kemungkinan harga")):
         response["target"] = "simulator"
-    elif any(word in q for word in ("metrik", "performa", "akurasi", "random forest", "linear regression", "mae", "rmse", "r2", "mape", "bandingkan model")):
+    elif any(word in q for word in ("metrik", "performa", "akurasi", "random forest", "linear regression", "mae", "rmse", "r2", "mape", "bandingkan model")) and not any(word in q for word in ("algoritma", "algoritme", "metode", "metodologi", "pipeline")):
         response["target"] = "comparison"
         rows = []
         for item in METRICS:
             if item["data"] == "tanpa_anomali":
                 mae = f"Rp {item['mae']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-                rows.append([item["scenario"], item["model"], mae, f"{item['r2']:.3f}", f"{item['mape']:.2f}%"])
-        response["table"] = {"headers": ["Skenario", "Model", "MAE", "R²", "MAPE"], "rows": rows}
+                rmse = f"Rp {item['rmse']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                rows.append([item["scenario"], item["model"], mae, rmse, f"{item['r2']:.3f}", f"{item['mape']:.2f}%"])
+        response["table"] = {"headers": ["Skenario", "Model", "MAE", "RMSE", "R²", "MAPE"], "rows": rows}
+    elif any(word in q for word in ("algoritma", "algoritme", "metode", "metodologi", "pipeline", "anomali", "dataset", "kolom data", "uji statistik", "spearman", "mann-whitney")):
+        response["target"] = "methodology"
+    elif any(word in q for word in ("fitur penting", "feature importance", "koefisien", "variabel dominan")):
+        response["target"] = "feature-explainer"
     elif any(word in q for word in ("bmkg", "cuaca", "curah hujan", "hujan", "kelembapan", "suhu", "data")):
         response["target"] = "overview"
         rows = [[month, f"{price:.3f}", f"{rain:.1f} mm", "Ya" if dry else "Tidak"] for month, price, rain, dry in MONTHLY[-8:]]
